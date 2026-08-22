@@ -1,0 +1,9 @@
+{
+  "mode": "service",
+  "start": "go run ./cmd/server",
+  "workdir": "backend",
+  "env": {"PORT": "19513"},
+  "ready_url": "http://127.0.0.1:19513/healthz",
+  "ready_status": [200],
+  "startup_timeout": 20
+}
