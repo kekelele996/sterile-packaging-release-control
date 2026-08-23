@@ -68,3 +68,8 @@ type releasePersistenceError struct{ err error }
 func (e *releasePersistenceError) Error() string {
 	return fmt.Sprintf("persist release decision: %v", e.err)
 }
+
+// Unwrap lets errors.As/errors.Is resolve the underlying error (e.g. a wrapped
+// *util.APIError conflict from optimistic-lock failure) through the
+// repository-layer wrapper so the handler can surface the precise message.
+func (e *releasePersistenceError) Unwrap() error { return e.err }

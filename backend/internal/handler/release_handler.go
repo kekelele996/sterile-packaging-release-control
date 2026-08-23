@@ -66,3 +66,8 @@ type releaseRequestError struct{ err error }
 func (e *releaseRequestError) Error() string {
 	return fmt.Sprintf("release request: %v", e.err)
 }
+
+// Unwrap lets errors.As/errors.Is resolve the underlying *util.APIError through
+// the handler-layer wrapper, preserving the original status/message instead of
+// degrading to a generic internal failure.
+func (e *releaseRequestError) Unwrap() error { return e.err }

@@ -118,3 +118,9 @@ type releaseDecisionError struct{ err error }
 func (e *releaseDecisionError) Error() string {
 	return fmt.Sprintf("decide release: %v", e.err)
 }
+
+// Unwrap exposes the underlying error so errors.As/errors.Is can still resolve a
+// *util.APIError (e.g. a "批次已经放行" conflict) through the service-layer
+// wrapper. Without it the handler would mask the original status and message,
+// turning a precise business error into a generic internal failure.
+func (e *releaseDecisionError) Unwrap() error { return e.err }

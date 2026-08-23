@@ -56,3 +56,8 @@ type requestFailureError struct{ err error }
 func (e *requestFailureError) Error() string {
 	return fmt.Sprintf("request failed: %v", e.err)
 }
+
+// Unwrap keeps the underlying *util.APIError reachable through the middleware
+// wrapper so RespondError can still emit the original status, code and message
+// instead of falling back to a generic internal failure.
+func (e *requestFailureError) Unwrap() error { return e.err }
